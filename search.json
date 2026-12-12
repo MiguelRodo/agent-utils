@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "guide.html",
+    "href": "guide.html",
+    "title": "agentmjr",
+    "section": "",
+    "text": "Select the route used by plain copilot in Bash or Zsh. The CLI and Go package share the Copilot selection with setupmjr. They work independently of setupmjr. Install GitHub Copilot CLI separately.\n\n\nSince v0.2.0, the repository, Go module and command use agentmjr. If you installed agent-utils v0.1.0, update your scripts and remove that executable after checking its path. Your existing Copilot selection still works.\nOn Linux, including WSL and HPC, use the same commands for an upgrade with the desired release tag. The download and checksum check finish before replacing the local executable.\n(\n  set -eu\n  version=v0.2.0\n  case \"$(uname -m)\" in x86_64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) exit 1 ;; esac\n  archive=\"agentmjr_linux_$arch.tar.gz\"\n  base=\"https://github.com/MiguelRodo/agentmjr/releases/download/$version\"\n  mkdir -p \"$HOME/.local/bin\"\n  stage=\"$(mktemp -d \"$HOME/.local/bin/.agentmjr.XXXXXXXX\")\"\n  trap 'rm -rf \"$stage\"' EXIT\n  cd \"$stage\"\n  curl -fsSLO \"$base/$archive\"\n  curl -fsSLO \"$base/checksums.txt\"\n  awk -v f=\"$archive\" '$2==f' checksums.txt | sha256sum -c -\n  tar -xzf \"$archive\" agentmjr\n  ./agentmjr --version\n  mv -f agentmjr \"$HOME/.local/bin/agentmjr\"\n)\nexport PATH=\"$HOME/.local/bin:$PATH\"\nAlternatively on Linux or macOS with Go 1.25 or newer, run GOBIN=\"$HOME/.local/bin\" go install github.com/MiguelRodo/agentmjr/cmd/agentmjr@v0.2.0. Native PowerShell and editor extensions do not load the shell integration.\n\n\n\nagentmjr select github\nsource ~/.config/setupmjr/agent/copilot.sh\ntype copilot\nagentmjr status\nagentmjr doctor\ncopilot\nLoad the function in each new shell or source it from your startup file. After upgrading, repeat your desired selection and source the function once. It recognises the previous setupmjr wrapper and preserves existing aliases and user functions. If an older definition is unrecognised, start a fresh shell. Only load copilot.sh. The adjacent copilot.env is private to the function. The CLI rewrites these two managed files and leaves startup files and credentials alone. Switch routes without reloading the function.\nagentmjr select openai\nagentmjr select openai --suffix PRO --model gpt-6.2-sol --effort high\nagentmjr select deepseek\nagentmjr select github\n\nOpenAI uses the Responses API at https://api.openai.com/v1. The default is GPT-6.2 Sol at medium effort. Sol 6.1 and 6.2 use 272,000 input and 128,000 output tokens. Efforts are low, medium, high, xhigh and max. Export OPENAI_API_KEY or OPENAI_KEY in the launching shell, or use an existing ~/.config/setupmjr/auth/openai.token. With --suffix PRO, only OPENAI_API_KEY_PRO and openai_pro.token qualify.\nDeepSeek Flash uses the Anthropic-compatible endpoint. Export DEEPSEEK_API_KEY or provision ~/.config/setupmjr/agent/auth/deepseek.key with setupmjr agent --auth deepseek before selecting it.\nBoth direct routes set COPILOT_OFFLINE=true for GitHub services, require the selected key and still contact the remote API when you use Copilot. GitHub mode returns to GitHub-managed models and allowances. The wrapper removes stale routing variables and other managed API keys in the child. The parent keeps its environment.\n\nstatus reports local configuration. doctor checks PATH and credential availability, returning a failure on missing prerequisites. Neither command makes inference requests, checks key validity or proves billing. Use type copilot to check the current shell. Direct executable calls, including pj launches, bypass Bash/Zsh functions.\nsetupmjr remains responsible for startup blocks, vendor installations, credential storage, Codex provisioning and opt-in subagents. To stop using this integration, remove its source line or setupmjr’s marked Copilot startup blocks and open a new shell. You can keep the selection for reuse.\n\n\n\nRun go test ./..., go vet ./... and go build ./cmd/agentmjr. Tests use temporary homes and fake vendor executables. The release workflow runs tests on main before creating a semantic version tag and GitHub assets."
+  },
+  {
+    "objectID": "guide.html#install-or-update",
+    "href": "guide.html#install-or-update",
+    "title": "agentmjr",
+    "section": "",
+    "text": "Since v0.2.0, the repository, Go module and command use agentmjr. If you installed agent-utils v0.1.0, update your scripts and remove that executable after checking its path. Your existing Copilot selection still works.\nOn Linux, including WSL and HPC, use the same commands for an upgrade with the desired release tag. The download and checksum check finish before replacing the local executable.\n(\n  set -eu\n  version=v0.2.0\n  case \"$(uname -m)\" in x86_64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) exit 1 ;; esac\n  archive=\"agentmjr_linux_$arch.tar.gz\"\n  base=\"https://github.com/MiguelRodo/agentmjr/releases/download/$version\"\n  mkdir -p \"$HOME/.local/bin\"\n  stage=\"$(mktemp -d \"$HOME/.local/bin/.agentmjr.XXXXXXXX\")\"\n  trap 'rm -rf \"$stage\"' EXIT\n  cd \"$stage\"\n  curl -fsSLO \"$base/$archive\"\n  curl -fsSLO \"$base/checksums.txt\"\n  awk -v f=\"$archive\" '$2==f' checksums.txt | sha256sum -c -\n  tar -xzf \"$archive\" agentmjr\n  ./agentmjr --version\n  mv -f agentmjr \"$HOME/.local/bin/agentmjr\"\n)\nexport PATH=\"$HOME/.local/bin:$PATH\"\nAlternatively on Linux or macOS with Go 1.25 or newer, run GOBIN=\"$HOME/.local/bin\" go install github.com/MiguelRodo/agentmjr/cmd/agentmjr@v0.2.0. Native PowerShell and editor extensions do not load the shell integration."
+  },
+  {
+    "objectID": "guide.html#use",
+    "href": "guide.html#use",
+    "title": "agentmjr",
+    "section": "",
+    "text": "agentmjr select github\nsource ~/.config/setupmjr/agent/copilot.sh\ntype copilot\nagentmjr status\nagentmjr doctor\ncopilot\nLoad the function in each new shell or source it from your startup file. After upgrading, repeat your desired selection and source the function once. It recognises the previous setupmjr wrapper and preserves existing aliases and user functions. If an older definition is unrecognised, start a fresh shell. Only load copilot.sh. The adjacent copilot.env is private to the function. The CLI rewrites these two managed files and leaves startup files and credentials alone. Switch routes without reloading the function.\nagentmjr select openai\nagentmjr select openai --suffix PRO --model gpt-6.2-sol --effort high\nagentmjr select deepseek\nagentmjr select github\n\nOpenAI uses the Responses API at https://api.openai.com/v1. The default is GPT-6.2 Sol at medium effort. Sol 6.1 and 6.2 use 272,000 input and 128,000 output tokens. Efforts are low, medium, high, xhigh and max. Export OPENAI_API_KEY or OPENAI_KEY in the launching shell, or use an existing ~/.config/setupmjr/auth/openai.token. With --suffix PRO, only OPENAI_API_KEY_PRO and openai_pro.token qualify.\nDeepSeek Flash uses the Anthropic-compatible endpoint. Export DEEPSEEK_API_KEY or provision ~/.config/setupmjr/agent/auth/deepseek.key with setupmjr agent --auth deepseek before selecting it.\nBoth direct routes set COPILOT_OFFLINE=true for GitHub services, require the selected key and still contact the remote API when you use Copilot. GitHub mode returns to GitHub-managed models and allowances. The wrapper removes stale routing variables and other managed API keys in the child. The parent keeps its environment.\n\nstatus reports local configuration. doctor checks PATH and credential availability, returning a failure on missing prerequisites. Neither command makes inference requests, checks key validity or proves billing. Use type copilot to check the current shell. Direct executable calls, including pj launches, bypass Bash/Zsh functions.\nsetupmjr remains responsible for startup blocks, vendor installations, credential storage, Codex provisioning and opt-in subagents. To stop using this integration, remove its source line or setupmjr’s marked Copilot startup blocks and open a new shell. You can keep the selection for reuse."
+  },
+  {
+    "objectID": "guide.html#development",
+    "href": "guide.html#development",
+    "title": "agentmjr",
+    "section": "",
+    "text": "Run go test ./..., go vet ./... and go build ./cmd/agentmjr. Tests use temporary homes and fake vendor executables. The release workflow runs tests on main before creating a semantic version tag and GitHub assets."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Choose a provider for GitHub Copilot CLI",
+    "section": "",
+    "text": "agentmjr changes which provider handles the ordinary copilot command in Bash and Zsh. Install agentmjr and GitHub Copilot CLI first."
+  },
+  {
+    "objectID": "index.html#check-the-route-before-launching",
+    "href": "index.html#check-the-route-before-launching",
+    "title": "Choose a provider for GitHub Copilot CLI",
+    "section": "Check the route before launching",
+    "text": "Check the route before launching\nagentmjr select github\nsource ~/.config/setupmjr/agent/copilot.sh\ntype copilot\nagentmjr status\nagentmjr doctor\nCheck that type copilot reports a shell function. Load copilot.sh in each new shell. Keep copilot.env private. The diagnostics check local settings and prerequisites without making an inference request. They cannot verify a billing account."
+  },
+  {
+    "objectID": "index.html#switch-accounts",
+    "href": "index.html#switch-accounts",
+    "title": "Choose a provider for GitHub Copilot CLI",
+    "section": "Switch accounts",
+    "text": "Switch accounts\nFor a separate OpenAI account, supply OPENAI_API_KEY_PRO in the launching environment or store it using authmjr.\nagentmjr select openai --suffix PRO\nagentmjr status\nagentmjr doctor\nRun copilot when you are ready to contact the provider. Direct routes can incur API charges. Use agentmjr select github to return to GitHub. A process that invokes the executable directly bypasses the shell function.\nSee the provider and credential reference for DeepSeek, model selection and shell startup."
+  }
+]
