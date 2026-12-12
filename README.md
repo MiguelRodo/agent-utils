@@ -1,4 +1,4 @@
-# agent-utils
+# agentmjr
 
 Select the route used by plain `copilot` in Bash or Zsh. The CLI and Go package
 share the Copilot selection with [setupmjr](https://github.com/MiguelRodo/setupmjr).
@@ -6,43 +6,47 @@ They work independently of setupmjr. Install GitHub Copilot CLI separately.
 
 ## Install or update
 
+Since v0.2.0, the repository, Go module and command use `agentmjr`. If
+you installed `agent-utils` v0.1.0, update your scripts and remove that
+executable after checking its path. Your existing Copilot selection still works.
+
 On Linux, including WSL and HPC, use the same commands for an upgrade with
-the desired [release](https://github.com/MiguelRodo/agent-utils/releases) tag.
+the desired [release](https://github.com/MiguelRodo/agentmjr/releases) tag.
 The download and checksum check finish before replacing the local executable.
 
 ```bash
 (
   set -eu
-  version=v0.1.0
+  version=v0.2.0
   case "$(uname -m)" in x86_64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) exit 1 ;; esac
-  archive="agent-utils_linux_$arch.tar.gz"
-  base="https://github.com/MiguelRodo/agent-utils/releases/download/$version"
+  archive="agentmjr_linux_$arch.tar.gz"
+  base="https://github.com/MiguelRodo/agentmjr/releases/download/$version"
   mkdir -p "$HOME/.local/bin"
-  stage="$(mktemp -d "$HOME/.local/bin/.agent-utils.XXXXXXXX")"
+  stage="$(mktemp -d "$HOME/.local/bin/.agentmjr.XXXXXXXX")"
   trap 'rm -rf "$stage"' EXIT
   cd "$stage"
   curl -fsSLO "$base/$archive"
   curl -fsSLO "$base/checksums.txt"
   awk -v f="$archive" '$2==f' checksums.txt | sha256sum -c -
-  tar -xzf "$archive" agent-utils
-  ./agent-utils --version
-  mv -f agent-utils "$HOME/.local/bin/agent-utils"
+  tar -xzf "$archive" agentmjr
+  ./agentmjr --version
+  mv -f agentmjr "$HOME/.local/bin/agentmjr"
 )
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Alternatively on Linux or macOS with Go 1.25 or newer, run
-`GOBIN="$HOME/.local/bin" go install github.com/MiguelRodo/agent-utils/cmd/agent-utils@v0.1.0`.
+`GOBIN="$HOME/.local/bin" go install github.com/MiguelRodo/agentmjr/cmd/agentmjr@v0.2.0`.
 Native PowerShell and editor extensions do not load the shell integration.
 
 ## Use
 
 ```bash
-agent-utils select github
+agentmjr select github
 source ~/.config/setupmjr/agent/copilot.sh
 type copilot
-agent-utils status
-agent-utils doctor
+agentmjr status
+agentmjr doctor
 copilot
 ```
 
@@ -55,10 +59,10 @@ function. The CLI rewrites these two managed files and leaves startup files
 and credentials alone. Switch routes without reloading the function.
 
 ```bash
-agent-utils select openai
-agent-utils select openai --suffix PRO --model gpt-6.2-sol --effort high
-agent-utils select deepseek
-agent-utils select github
+agentmjr select openai
+agentmjr select openai --suffix PRO --model gpt-6.2-sol --effort high
+agentmjr select deepseek
+agentmjr select github
 ```
 
 - OpenAI uses the Responses API at `https://api.openai.com/v1`. The default
@@ -89,6 +93,6 @@ startup blocks and open a new shell. You can keep the selection for reuse.
 
 ## Development
 
-Run `go test ./...`, `go vet ./...` and `go build ./cmd/agent-utils`.
+Run `go test ./...`, `go vet ./...` and `go build ./cmd/agentmjr`.
 Tests use temporary homes and fake vendor executables. The release workflow
 runs tests on main before creating a semantic version tag and GitHub assets.

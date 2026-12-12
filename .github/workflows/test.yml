@@ -20,8 +20,9 @@ jobs:
           go-version: stable
           cache: false
       - run: sudo apt-get update && sudo apt-get install -y zsh
-      - run: go test ./... && go vet ./... && go build ./cmd/agent-utils
-      - run: ./agent-utils --help
+      - run: go test ./... && go vet ./... && go build ./cmd/agentmjr
+      - run: ./agentmjr --help
+      - run: test "$(./agentmjr --version)" = "agentmjr dev"
   release:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: test

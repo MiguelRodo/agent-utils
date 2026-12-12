@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/MiguelRodo/agent-utils"
+	"github.com/MiguelRodo/agentmjr"
 )
 
 func TestSelectAndDiagnose(t *testing.T) {

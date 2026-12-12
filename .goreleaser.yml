@@ -1,6 +1,6 @@
 version: 2
 builds:
-  - main: ./cmd/agent-utils
+  - main: ./cmd/agentmjr
     env: [CGO_ENABLED=0]
     goos: [linux, darwin]
     goarch: [amd64, arm64]
