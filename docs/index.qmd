@@ -1,0 +1,31 @@
+---
+title: "Choose a provider for GitHub Copilot CLI"
+---
+
+**agentmjr** changes which provider handles the ordinary `copilot` command in Bash and Zsh. [Install agentmjr](guide.qmd#install-or-update) and GitHub Copilot CLI first.
+
+## Check the route before launching
+
+```bash
+agentmjr select github
+source ~/.config/setupmjr/agent/copilot.sh
+type copilot
+agentmjr status
+agentmjr doctor
+```
+
+Check that `type copilot` reports a shell function. Load `copilot.sh` in each new shell. Keep `copilot.env` private. The diagnostics check local settings and prerequisites without making an inference request. They cannot verify a billing account.
+
+## Switch accounts
+
+For a separate OpenAI account, supply `OPENAI_API_KEY_PRO` in the launching environment or store it using [authmjr](https://miguelrodo.github.io/authmjr/).
+
+```bash
+agentmjr select openai --suffix PRO
+agentmjr status
+agentmjr doctor
+```
+
+Run `copilot` when you are ready to contact the provider. Direct routes can incur API charges. Use `agentmjr select github` to return to GitHub. A process that invokes the executable directly bypasses the shell function.
+
+See the [provider and credential reference](guide.qmd#use) for DeepSeek, model selection and shell startup.
