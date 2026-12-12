@@ -8,16 +8,16 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/MiguelRodo/agent-utils"
+	"github.com/MiguelRodo/agentmjr"
 )
 
 var version = "dev"
 
 const usage = `Usage:
-  agent-utils select github|deepseek|openai [--suffix NAME] [--model ID] [--effort LEVEL]
-  agent-utils status
-  agent-utils doctor
-  agent-utils --version
+  agentmjr select github|deepseek|openai [--suffix NAME] [--model ID] [--effort LEVEL]
+  agentmjr status
+  agentmjr doctor
+  agentmjr --version
 
 Options apply only to OpenAI (default gpt-6.2-sol, medium).
 Load the function once in Bash or Zsh with source ~/.config/setupmjr/agent/copilot.sh.
@@ -36,7 +36,7 @@ func run(args []string) error {
 		return nil
 	}
 	if len(args) == 1 && args[0] == "--version" {
-		fmt.Println("agent-utils", version)
+		fmt.Println("agentmjr", version)
 		return nil
 	}
 	home, err := os.UserHomeDir()

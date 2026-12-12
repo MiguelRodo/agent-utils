@@ -1,3 +1,3 @@
-module github.com/MiguelRodo/agent-utils
+module github.com/MiguelRodo/agentmjr
 
 go 1.25.0
